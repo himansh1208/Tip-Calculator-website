@@ -18,8 +18,15 @@
     return isNaN(value) ? 0 : value;
   }
 
+  // Formats a value as pounds with exactly two decimal places and comma
+  // thousands separators (e.g. £1,234.56). Grouping is added by hand rather
+  // than with Intl.NumberFormat so the output is identical in every browser.
   function formatGBP(value) {
-    return '\u00a3' + value.toFixed(2);
+    var fixed = Math.abs(value).toFixed(2);
+    var parts = fixed.split('.');
+    var grouped = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+
+    return '\u00a3' + (value < 0 ? '-' : '') + grouped + '.' + parts[1];
   }
 
   function calculate() {

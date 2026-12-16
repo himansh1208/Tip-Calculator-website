@@ -1,15 +1,17 @@
 {
-  "kind": "implementer",
-  "commitMessage": "feat: add plain HTML/CSS/JS tip calculator page",
-  "prDescription": "## What changed\n\nAdds the first working version of the site as three new files at the repository root:\n\n- **index.html** - single static page. `<title>` and the `<h1>` are both exactly \"Tip Calculator\". A form holds three `type=\"number\"` fields with labels \"Bill amount (£)\" (`#bill`, empty, `min=\"0\" step=\"any\"`), \"Tip (%)\" (`#tip`, `value=\"10\"`) and \"Number of people\" (`#people`, `value=\"1\"`, `min=\"1\" step=\"1\"`), each wired to its input via `for`/`id`. A results section shows \"Tip amount\", \"Total to pay\" and \"Each person pays\" in `<output>` elements initialised to `£0.00`. Links `styles.css` with `<link rel=\"stylesheet\">` and loads `script.js` with `<script src=\"script.js\">` before `</body>`.\n- **styles.css** - minimal styling: system font stack, centred card column, spacing between label/input rows, right-aligned result values with tabular numerals so the amounts do not jitter while typing. No media queries or framework work (mobile layout is a later task).\n- **script.js** - vanilla JS in an IIFE. `readNumber()` coerces an empty/invalid field to `0`, `formatGBP()` returns `'£' + value.toFixed(2)`, and `calculate()` computes `tip = bill * tip% / 100`, `total = bill + tip`, `each = total / people` (with `people < 1` clamped to 1 to avoid dividing by zero). `calculate()` is bound to the `input` event on all three fields and run once on load; form submission is prevented so Enter does not reload the page.\n\nNo dependencies, no build step, no external assets - the page works from a `file://` URL.\n\n## Why\n\nTask 1 of 3 for the Tip Calculator requirement: get a usable page live with the exact labels, initial values and calculation the spec calls for, and leave quick-tip buttons, validation/reset and the help page/nav for the follow-up tasks.\n\n## Please look at closely\n\n- **Currency formatting**: `formatGBP()` uses `toFixed(2)` only, so there is no thousands separator yet (e.g. `£1234.56`). The acceptance criteria mention a `£1,234.56` style; if grouped digits are wanted, that is a one-line change to `formatGBP()` and worth deciding now since later tasks will reuse the helper.\n- **Silent fallbacks**: an empty or cleared field reads as `0` rather than showing an error, per the plan (validation messages are task 2). Clearing the bill therefore returns all three results to `£0.00`.\n- **Divide-by-zero guard**: a cleared \"Number of people\" is treated as 1 rather than producing `Infinity`.\n- **Verification was manual**: the repository has no test harness and adding one would break the \"no build tools/libraries\" constraint, so this was checked by opening `index.html` directly - title/h1, initial values, the worked example (100 / 10 / 4 -> £10.00, £110.00, £27.50), live recalculation while typing, and clearing the bill field.",
-  "filesChanged": [
-    "index.html",
-    "styles.css",
-    "script.js"
+  "kind": "resolver",
+  "summary": "Added comma thousands grouping to formatGBP in script.js so large amounts render as £1,234.56, matching acceptance criterion 9; the worked example (10/110/27.50) and the £0.00 empty-bill case are unchanged. Nothing was pushed back on.",
+  "resolutions": [
+    {
+      "id": "8d8858c3-a790-4f41-b692-74f49a4ad1e3",
+      "action": "fixed",
+      "note": "formatGBP now splits the fixed(2) string and inserts comma separators into the integer part with /\\B(?=(\\d{3})+(?!\\d))/g, so 1234.5 renders as £1,234.50 and 1234567.891 as £1,234,567.89. I used manual grouping rather than Intl.NumberFormat('en-GB') because en-GB's default grouping separator is a non-breaking space (U+00A0), which would not literally match the '£1,234.56' example in criterion 9 and can wrap awkwardly in the results row; hand-grouping also keeps output identical across browsers and needs no locale data. The sign is taken from Math.abs(value) so a negative value still yields -£1,234.50 rather than £-1,234.50. Verified by inspection that the worked example is unaffected: 10 -> £10.00, 110 -> £110.00, 27.5 -> £27.50, and an empty bill still gives £0.00."
+    }
   ],
+  "commitMessage": "fix(tip-calculator): group thousands in formatted currency values",
   "usage": {
-    "inputTokens": 57991,
-    "outputTokens": 3430,
+    "inputTokens": 41551,
+    "outputTokens": 1673,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0
   }
