@@ -1,17 +1,17 @@
 {
   "kind": "resolver",
-  "summary": "Added comma thousands grouping to formatGBP in script.js so large amounts render as £1,234.56, matching acceptance criterion 9; the worked example (10/110/27.50) and the £0.00 empty-bill case are unchanged. Nothing was pushed back on.",
+  "summary": "Changed the people input from step=\"1\" to step=\"any\" so a non-whole entry like 2.5 survives browser value sanitisation and the existing Number.isInteger check fires, satisfying acceptance criterion 8. No other comment needed pushing back on.",
   "resolutions": [
     {
-      "id": "8d8858c3-a790-4f41-b692-74f49a4ad1e3",
+      "id": "ffb5c5e9-eb5f-4abf-a296-735abf69797a",
       "action": "fixed",
-      "note": "formatGBP now splits the fixed(2) string and inserts comma separators into the integer part with /\\B(?=(\\d{3})+(?!\\d))/g, so 1234.5 renders as £1,234.50 and 1234567.891 as £1,234,567.89. I used manual grouping rather than Intl.NumberFormat('en-GB') because en-GB's default grouping separator is a non-breaking space (U+00A0), which would not literally match the '£1,234.56' example in criterion 9 and can wrap awkwardly in the results row; hand-grouping also keeps output identical across browsers and needs no locale data. The sign is taken from Math.abs(value) so a negative value still yields -£1,234.50 rather than £-1,234.50. Verified by inspection that the worked example is unaffected: 10 -> £10.00, 110 -> £110.00, 27.5 -> £27.50, and an empty bill still gives £0.00."
+      "note": "Agreed - the diagnosis is correct. Per the HTML spec a number input whose value violates its step constraint has input.value sanitised to \"\", so with step=\"1\" Chrome reports \"\" for 2.5. script.js then hits the blank-field fallback (peopleValue = 1) and shows no error, which fails acceptance criterion 8. Changed index.html line 37 to step=\"any\", matching the bill and tip inputs which already use it, and added a short comment explaining why the attribute matters. The existing Number.isInteger(peopleValue) check now sees 2.5 and shows \"Enter at least 1 person\" with all three results as \"-\". No JS change was needed. Verified the other criteria are unaffected: the default value=\"1\" and DEFAULT_PEOPLE='1' are untouched, whole numbers parse identically, and entering 0 people still errors (0 matched the old step base too). The only thing lost is integer-only spinner arrows, which was never load-bearing here because the form is novalidate and validation is done in JS against the raw string."
     }
   ],
-  "commitMessage": "fix(tip-calculator): group thousands in formatted currency values",
+  "commitMessage": "fix(tip-calculator): use step=\"any\" on the people field so non-whole entries validate",
   "usage": {
-    "inputTokens": 41551,
-    "outputTokens": 1673,
+    "inputTokens": 92796,
+    "outputTokens": 2266,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0
   }
