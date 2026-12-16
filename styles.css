@@ -4,6 +4,7 @@
   --border: #cbd2d9;
   --background: #f5f7fa;
   --accent: #2563eb;
+  --danger: #b42318;
 }
 
 * {
@@ -56,6 +57,62 @@ h1 {
 .field input:focus {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
+}
+
+.quick-tips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.quick-tips button {
+  flex: 1 1 0;
+  min-width: 3rem;
+  padding: 0.375rem 0.5rem;
+  font: inherit;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.quick-tips button:hover {
+  border-color: var(--accent);
+}
+
+.quick-tips button.is-active {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.quick-tips button:focus-visible,
+.reset:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.error {
+  margin: 0.25rem 0 0;
+  color: var(--danger);
+  font-size: 0.875rem;
+}
+
+.reset {
+  padding: 0.5rem 1rem;
+  font: inherit;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.reset:hover {
+  color: var(--text);
+  border-color: var(--accent);
 }
 
 .results {
