@@ -1,17 +1,22 @@
 {
-  "kind": "resolver",
-  "summary": "Changed the people input from step=\"1\" to step=\"any\" so a non-whole entry like 2.5 survives browser value sanitisation and the existing Number.isInteger check fires, satisfying acceptance criterion 8. No other comment needed pushing back on.",
-  "resolutions": [
-    {
-      "id": "ffb5c5e9-eb5f-4abf-a296-735abf69797a",
-      "action": "fixed",
-      "note": "Agreed - the diagnosis is correct. Per the HTML spec a number input whose value violates its step constraint has input.value sanitised to \"\", so with step=\"1\" Chrome reports \"\" for 2.5. script.js then hits the blank-field fallback (peopleValue = 1) and shows no error, which fails acceptance criterion 8. Changed index.html line 37 to step=\"any\", matching the bill and tip inputs which already use it, and added a short comment explaining why the attribute matters. The existing Number.isInteger(peopleValue) check now sees 2.5 and shows \"Enter at least 1 person\" with all three results as \"-\". No JS change was needed. Verified the other criteria are unaffected: the default value=\"1\" and DEFAULT_PEOPLE='1' are untouched, whole numbers parse identically, and entering 0 people still errors (0 matched the old step base too). The only thing lost is integer-only spinner arrows, which was never load-bearing here because the form is novalidate and validation is done in JS against the raw string."
-    }
+  "kind": "implementer",
+  "status": "done",
+  "summary": "Added help.html and a shared Calculator/Help menu across both pages, reusing styles.css.",
+  "filesChanged": [
+    "help.html",
+    "index.html",
+    "styles.css"
   ],
-  "commitMessage": "fix(tip-calculator): use step=\"any\" on the people field so non-whole entries validate",
+  "outputPath": "/work/.avd/output.json",
+  "details": {
+    "help.html": "New script-free page: same head shape as index.html (charset, viewport meta, <link rel=\"stylesheet\" href=\"styles.css\">), title \"Tip Calculator - Help\", nav.menu with relative links, then <main class=\"card\"> containing exactly one <h1>How it works</h1>, an <ol class=\"steps\"> of three steps, and a .example block showing £60 x 15% = £9.00 tip, £69.00 total, £69.00 / 3 = £23.00 each. No <script src=\"script.js\"> so nothing throws on load.",
+    "index.html": "Only change is the inserted <nav class=\"menu\" aria-label=\"Main\"> above <main class=\"card\"> with href=\"index.html\" (aria-current=\"page\") and href=\"help.html\". Form markup, results section and the script tag are byte-identical to before.",
+    "styles.css": "Append-only. New .menu rules (flex, flex-wrap: wrap, max-width 24rem matching .card, link styling from --muted/--border/--accent, active state via a[aria-current=\"page\"]) plus .steps and .example prose rules. No existing rule was modified."
+  },
+  "notes": "Example figures cross-checked against script.js formatGBP(69/3) === '£23.00'. All links are bare relative filenames so file:// navigation works; no network resources referenced anywhere. Result JSON written to /work/.avd/output.json only.",
   "usage": {
-    "inputTokens": 92796,
-    "outputTokens": 2266,
+    "inputTokens": 182606,
+    "outputTokens": 4378,
     "cacheReadTokens": 0,
     "cacheWriteTokens": 0
   }

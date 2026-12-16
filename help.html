@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tip Calculator - Help</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Relative links only: this page has to work when opened straight from
+       the file system, where an absolute path would resolve against the root
+       of the drive rather than the folder holding these files. -->
+  <nav class="menu" aria-label="Main">
+    <a href="index.html">Calculator</a>
+    <a href="help.html" aria-current="page">Help</a>
+  </nav>
+
+  <main class="card">
+    <h1>How it works</h1>
+
+    <ol class="steps">
+      <li>Enter the bill amount and the tip percentage.</li>
+      <li>The tip is worked out as a share of the bill, and added to it for the total.</li>
+      <li>That total is split between the number of people you enter.</li>
+    </ol>
+
+    <section class="example">
+      <h2>Worked example</h2>
+      <p>A £60 bill with a 15% tip for 3 people:</p>
+      <ul>
+        <li>Tip: £60 &times; 15% = £9.00</li>
+        <li>Total: £60 + £9.00 = £69.00</li>
+        <li>Each person pays: £69.00 &divide; 3 = <strong>£23.00</strong></li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
