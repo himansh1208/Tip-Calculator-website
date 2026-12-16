@@ -30,7 +30,9 @@
 
       <div class="field">
         <label for="people">Number of people</label>
-        <input type="number" id="people" name="people" value="1" min="1" step="1">
+        <!-- step="any" keeps a non-whole entry such as 2.5 in input.value; with
+             step="1" browsers blank it out and the validation below never sees it. -->
+        <input type="number" id="people" name="people" value="1" min="1" step="any">
         <p class="error" id="peopleError" hidden></p>
       </div>
 
