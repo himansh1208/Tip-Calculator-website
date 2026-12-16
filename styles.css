@@ -149,3 +149,72 @@ h1 {
   color: var(--text);
   font-size: 1.125rem;
 }
+
+/* Shared menu, used by index.html and help.html. It sits above the card and
+   wraps rather than forcing a horizontal scrollbar on a narrow screen. */
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: 24rem;
+  margin: 0 auto 1rem;
+}
+
+.menu a {
+  padding: 0.375rem 0.75rem;
+  color: var(--muted);
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.menu a:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.menu a[aria-current="page"] {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.menu a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Help page prose. The steps and the example are kept at body size so they
+   stay readable on a phone. */
+.steps {
+  margin: 0 0 1.5rem;
+  padding-left: 1.25rem;
+}
+
+.steps li + li {
+  margin-top: 0.5rem;
+}
+
+.example {
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.example h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+}
+
+.example p {
+  margin: 0 0 0.5rem;
+}
+
+.example ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.example li + li {
+  margin-top: 0.25rem;
+}
