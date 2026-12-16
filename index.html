@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tip Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Tip Calculator</h1>
+
+    <form id="tipForm" novalidate>
+      <div class="field">
+        <label for="bill">Bill amount (£)</label>
+        <input type="number" id="bill" name="bill" min="0" step="any" placeholder="0.00">
+      </div>
+
+      <div class="field">
+        <label for="tip">Tip (%)</label>
+        <input type="number" id="tip" name="tip" value="10" min="0" step="any">
+      </div>
+
+      <div class="field">
+        <label for="people">Number of people</label>
+        <input type="number" id="people" name="people" value="1" min="1" step="1">
+      </div>
+    </form>
+
+    <section class="results">
+      <div class="result">
+        <span class="result-label">Tip amount</span>
+        <output class="result-value" id="tipResult" for="bill tip">£0.00</output>
+      </div>
+
+      <div class="result">
+        <span class="result-label">Total to pay</span>
+        <output class="result-value" id="totalResult" for="bill tip">£0.00</output>
+      </div>
+
+      <div class="result result-total">
+        <span class="result-label">Each person pays</span>
+        <output class="result-value" id="eachResult" for="bill tip people">£0.00</output>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
